@@ -1,0 +1,23 @@
+# Secrets & environment variables
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Temporary uploaded databases & OS files
+uploaded_*.db
+.DS_Store
+Thumbs.db

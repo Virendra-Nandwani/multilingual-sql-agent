@@ -1,0 +1,170 @@
+[
+  {
+    "id": "q1_en",
+    "group": "q1",
+    "language": "English",
+    "question": "Which city generated the highest completed sales revenue?",
+    "ground_truth_sql": "SELECT c.city, ROUND(SUM(o.total_amount), 2) AS total_revenue FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.status = 'Completed' GROUP BY c.city ORDER BY total_revenue DESC LIMIT 1"
+  },
+  {
+    "id": "q1_hg",
+    "group": "q1",
+    "language": "Hinglish",
+    "question": "Kis shehar mein sabse zyada completed bikri (revenue) hui hai?",
+    "ground_truth_sql": "SELECT c.city, ROUND(SUM(o.total_amount), 2) AS total_revenue FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.status = 'Completed' GROUP BY c.city ORDER BY total_revenue DESC LIMIT 1"
+  },
+  {
+    "id": "q1_hi",
+    "group": "q1",
+    "language": "Hindi",
+    "question": "किस शहर में सबसे ज़्यादा पूरी हुई बिक्री (रेवेन्यू) हुई है?",
+    "ground_truth_sql": "SELECT c.city, ROUND(SUM(o.total_amount), 2) AS total_revenue FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.status = 'Completed' GROUP BY c.city ORDER BY total_revenue DESC LIMIT 1"
+  },
+  {
+    "id": "q2_en",
+    "group": "q2",
+    "language": "English",
+    "question": "Show total completed revenue by product category sorted from highest to lowest.",
+    "ground_truth_sql": "SELECT p.category, ROUND(SUM(oi.line_total), 2) AS revenue FROM order_items oi JOIN orders o ON oi.order_id = o.order_id JOIN products p ON oi.product_id = p.product_id WHERE o.status = 'Completed' GROUP BY p.category ORDER BY revenue DESC"
+  },
+  {
+    "id": "q2_hg",
+    "group": "q2",
+    "language": "Hinglish",
+    "question": "Har product category ki total completed bikri highest se lowest order me dikhao.",
+    "ground_truth_sql": "SELECT p.category, ROUND(SUM(oi.line_total), 2) AS revenue FROM order_items oi JOIN orders o ON oi.order_id = o.order_id JOIN products p ON oi.product_id = p.product_id WHERE o.status = 'Completed' GROUP BY p.category ORDER BY revenue DESC"
+  },
+  {
+    "id": "q2_hi",
+    "group": "q2",
+    "language": "Hindi",
+    "question": "हर प्रोडक्ट कैटेगरी की कुल पूरी हुई बिक्री ज़्यादा से कम क्रम में दिखाओ।",
+    "ground_truth_sql": "SELECT p.category, ROUND(SUM(oi.line_total), 2) AS revenue FROM order_items oi JOIN orders o ON oi.order_id = o.order_id JOIN products p ON oi.product_id = p.product_id WHERE o.status = 'Completed' GROUP BY p.category ORDER BY revenue DESC"
+  },
+  {
+    "id": "q3_en",
+    "group": "q3",
+    "language": "English",
+    "question": "Who are the top 5 customers by completed spending?",
+    "ground_truth_sql": "SELECT c.name, ROUND(SUM(o.total_amount), 2) AS total_spent FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.status = 'Completed' GROUP BY c.customer_id, c.name ORDER BY total_spent DESC LIMIT 5"
+  },
+  {
+    "id": "q3_hg",
+    "group": "q3",
+    "language": "Hinglish",
+    "question": "Sabse zyada kharch karne wale top 5 grahak kaun hain (completed orders)?",
+    "ground_truth_sql": "SELECT c.name, ROUND(SUM(o.total_amount), 2) AS total_spent FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.status = 'Completed' GROUP BY c.customer_id, c.name ORDER BY total_spent DESC LIMIT 5"
+  },
+  {
+    "id": "q3_hi",
+    "group": "q3",
+    "language": "Hindi",
+    "question": "सबसे ज़्यादा खर्च करने वाले टॉप 5 ग्राहक कौन हैं?",
+    "ground_truth_sql": "SELECT c.name, ROUND(SUM(o.total_amount), 2) AS total_spent FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.status = 'Completed' GROUP BY c.customer_id, c.name ORDER BY total_spent DESC LIMIT 5"
+  },
+  {
+    "id": "q4_en",
+    "group": "q4",
+    "language": "English",
+    "question": "How many orders were cancelled vs returned?",
+    "ground_truth_sql": "SELECT status, COUNT(*) AS order_count FROM orders WHERE status IN ('Cancelled', 'Returned') GROUP BY status ORDER BY status"
+  },
+  {
+    "id": "q4_hg",
+    "group": "q4",
+    "language": "Hinglish",
+    "question": "Kitne orders radd (cancelled) hue aur kitne wapas (returned) hue?",
+    "ground_truth_sql": "SELECT status, COUNT(*) AS order_count FROM orders WHERE status IN ('Cancelled', 'Returned') GROUP BY status ORDER BY status"
+  },
+  {
+    "id": "q4_hi",
+    "group": "q4",
+    "language": "Hindi",
+    "question": "कितने ऑर्डर रद्द (कैंसल) हुए और कितने वापस (रिटर्न) हुए?",
+    "ground_truth_sql": "SELECT status, COUNT(*) AS order_count FROM orders WHERE status IN ('Cancelled', 'Returned') GROUP BY status ORDER BY status"
+  },
+  {
+    "id": "q5_en",
+    "group": "q5",
+    "language": "English",
+    "question": "What was the total completed sales in the last 3 months?",
+    "ground_truth_sql": "SELECT ROUND(SUM(total_amount), 2) AS recent_revenue FROM orders WHERE status = 'Completed' AND order_date >= DATE((SELECT MAX(order_date) FROM orders), '-3 months')"
+  },
+  {
+    "id": "q5_hg",
+    "group": "q5",
+    "language": "Hinglish",
+    "question": "Pichle 3 mahine mein total kitni completed bikri hui?",
+    "ground_truth_sql": "SELECT ROUND(SUM(total_amount), 2) AS recent_revenue FROM orders WHERE status = 'Completed' AND order_date >= DATE((SELECT MAX(order_date) FROM orders), '-3 months')"
+  },
+  {
+    "id": "q5_hi",
+    "group": "q5",
+    "language": "Hindi",
+    "question": "पिछले 3 महीनों में कुल कितनी पूरी हुई बिक्री हुई?",
+    "ground_truth_sql": "SELECT ROUND(SUM(total_amount), 2) AS recent_revenue FROM orders WHERE status = 'Completed' AND order_date >= DATE((SELECT MAX(order_date) FROM orders), '-3 months')"
+  },
+  {
+    "id": "q6_en",
+    "group": "q6",
+    "language": "English",
+    "question": "Which payment method is used most frequently across all orders?",
+    "ground_truth_sql": "SELECT payment_method, COUNT(*) AS usage_count FROM orders GROUP BY payment_method ORDER BY usage_count DESC LIMIT 1"
+  },
+  {
+    "id": "q6_hg",
+    "group": "q6",
+    "language": "Hinglish",
+    "question": "Sabhi orders mein kaunsa payment method sabse zyada use hua hai?",
+    "ground_truth_sql": "SELECT payment_method, COUNT(*) AS usage_count FROM orders GROUP BY payment_method ORDER BY usage_count DESC LIMIT 1"
+  },
+  {
+    "id": "q6_hi",
+    "group": "q6",
+    "language": "Hindi",
+    "question": "सभी ऑर्डर में कौन-सा भुगतान तरीका सबसे ज़्यादा इस्तेमाल हुआ है?",
+    "ground_truth_sql": "SELECT payment_method, COUNT(*) AS usage_count FROM orders GROUP BY payment_method ORDER BY usage_count DESC LIMIT 1"
+  },
+  {
+    "id": "q7_en",
+    "group": "q7",
+    "language": "English",
+    "question": "Which top 3 products generated the highest total profit from completed orders?",
+    "ground_truth_sql": "SELECT p.product_name, ROUND(SUM((p.unit_price - p.cost_price) * oi.quantity), 2) AS total_profit FROM order_items oi JOIN orders o ON oi.order_id = o.order_id JOIN products p ON oi.product_id = p.product_id WHERE o.status = 'Completed' GROUP BY p.product_id, p.product_name ORDER BY total_profit DESC LIMIT 3"
+  },
+  {
+    "id": "q7_hg",
+    "group": "q7",
+    "language": "Hinglish",
+    "question": "Completed orders se sabse zyada munafa (profit) dene wale top 3 products kaun se hain?",
+    "ground_truth_sql": "SELECT p.product_name, ROUND(SUM((p.unit_price - p.cost_price) * oi.quantity), 2) AS total_profit FROM order_items oi JOIN orders o ON oi.order_id = o.order_id JOIN products p ON oi.product_id = p.product_id WHERE o.status = 'Completed' GROUP BY p.product_id, p.product_name ORDER BY total_profit DESC LIMIT 3"
+  },
+  {
+    "id": "q7_hi",
+    "group": "q7",
+    "language": "Hindi",
+    "question": "पूरे हुए ऑर्डर से सबसे ज़्यादा मुनाफा देने वाले टॉप 3 प्रोडक्ट कौन से हैं?",
+    "ground_truth_sql": "SELECT p.product_name, ROUND(SUM((p.unit_price - p.cost_price) * oi.quantity), 2) AS total_profit FROM order_items oi JOIN orders o ON oi.order_id = o.order_id JOIN products p ON oi.product_id = p.product_id WHERE o.status = 'Completed' GROUP BY p.product_id, p.product_name ORDER BY total_profit DESC LIMIT 3"
+  },
+  {
+    "id": "q8_en",
+    "group": "q8",
+    "language": "English",
+    "question": "What is the monthly completed revenue trend across 2026?",
+    "ground_truth_sql": "SELECT strftime('%Y-%m', order_date) AS month, ROUND(SUM(total_amount), 2) AS monthly_revenue FROM orders WHERE status = 'Completed' GROUP BY month ORDER BY month"
+  },
+  {
+    "id": "q8_hg",
+    "group": "q8",
+    "language": "Hinglish",
+    "question": "2026 ke har mahine ki completed bikri ka trend dikhao.",
+    "ground_truth_sql": "SELECT strftime('%Y-%m', order_date) AS month, ROUND(SUM(total_amount), 2) AS monthly_revenue FROM orders WHERE status = 'Completed' GROUP BY month ORDER BY month"
+  },
+  {
+    "id": "q8_hi",
+    "group": "q8",
+    "language": "Hindi",
+    "question": "2026 के हर महीने की पूरी हुई बिक्री का ट्रेंड दिखाओ।",
+    "ground_truth_sql": "SELECT strftime('%Y-%m', order_date) AS month, ROUND(SUM(total_amount), 2) AS monthly_revenue FROM orders WHERE status = 'Completed' GROUP BY month ORDER BY month"
+  }
+]
