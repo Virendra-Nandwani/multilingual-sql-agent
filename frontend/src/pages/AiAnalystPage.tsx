@@ -93,6 +93,7 @@ export function AiAnalystPage() {
     register,
     handleSubmit,
     setValue,
+    getValues,
     formState: { errors },
   } = useForm<QueryFormValues>({
     resolver: zodResolver(querySchema),
@@ -119,7 +120,10 @@ export function AiAnalystPage() {
   }, [latestQuery]);
 
   const suggestedPrompts = schema?.is_retail_schema === false ? GENERIC_PROMPTS : RETAIL_PROMPTS;
-  const mutationError = runMutation.isError ? extractApiError(runMutation.error) : null;
+  const mutationError =
+    runMutation.isError && !runMutation.isPending && !runMutation.isSuccess
+      ? extractApiError(runMutation.error)
+      : null;
 
   const canRenderChart = useMemo(() => {
     if (!latestQuery || !latestQuery.success) return false;
@@ -131,6 +135,9 @@ export function AiAnalystPage() {
   }, [latestQuery]);
 
   const onSubmit = (values: QueryFormValues) => {
+    if (runMutation.isPending) return;
+    runMutation.reset();
+
     runMutation.mutate(
       {
         question: values.question,
@@ -299,8 +306,9 @@ export function AiAnalystPage() {
               <button
                 key={item.text}
                 type="button"
+                disabled={runMutation.isPending}
                 onClick={() => setValue('question', item.text, { shouldValidate: true })}
-                className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-slate-50 px-2.5 py-1.5 text-left text-xs text-slate-700 transition-colors hover:border-navy-100 hover:bg-navy-50 hover:text-navy-800"
+                className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-slate-50 px-2.5 py-1.5 text-left text-xs text-slate-700 transition-colors hover:border-navy-100 hover:bg-navy-50 hover:text-navy-800 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <span className="rounded bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-500">
                   {item.lang}
@@ -315,8 +323,21 @@ export function AiAnalystPage() {
       {mutationError && (
         <Banner
           variant="error"
-          title={`Request failed (${mutationError.errorCode})`}
-          description={mutationError.message}
+          title={`Request failed (${mutationError.errorCode}${
+            mutationError.statusCode ? ` · HTTP ${mutationError.statusCode}` : ''
+          })`}
+          description={`${mutationError.message} Your question has been kept in the input above so you can retry.`}
+          action={
+            <Button
+              size="sm"
+              variant="secondary"
+              disabled={runMutation.isPending}
+              onClick={() => onSubmit(getValues())}
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+              Retry
+            </Button>
+          }
         />
       )}
 
